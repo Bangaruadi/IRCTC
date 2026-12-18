@@ -14,6 +14,16 @@ spring:
           uri: lb://auth-service
           predicates:
             - Path=/auth/**
+          filters:
+              - name: CircuitBreaker
+                args:
+                  name: authServiceCircuitBreaker
+                  fallbackUri: forward:/fallback/auth-service
+              - name: RequestRateLimiter
+                args:
+                  redis-rate-limiter.replenishRate: 2
+                  redis-rate-limiter.burstCapacity: 5
+                  key-resolver: "#{@userIpKeyResolver}"
         
         - id: user-service
           uri: lb://user-service
@@ -37,7 +47,27 @@ spring:
           predicates:
             - Path=/api/v1/payments/**
   
-  # TODO: Add Redis configuration (spring.data.redis)
+
+# Resilience4j Global Settings
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowSize: 10                      # Evaluate past 10 calls
+        permittedNumberOfCallsInHalfOpenState: 3
+        minimumNumberOfCalls: 5                    # Min calls before calculating error rate
+        failureRateThreshold: 50                   # Trip circuit if 50% of calls fail
+        slowCallRateThreshold: 75                  # Trip circuit if 75% of calls take too long
+        slowCallDurationThreshold: 3s              # Consider a call slow if it exceeds 3 seconds
+        waitDurationInOpenState: 10s               # Wait 10 seconds before trying half-open
+  timelimiter:
+    configs:
+      default:
+        timeoutDuration: 4s                        # Drop connection if auth-service takes > 4s
+
+
+
+# TODO: Add Redis configuration (spring.data.redis)
   data:
     redis:
       host: ${SPRING_REDIS_HOST:localhost}
