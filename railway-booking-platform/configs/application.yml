@@ -1,0 +1,67 @@
+spring:
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - busrefresh
+          - metrics
+          - prometheus
+  endpoint:
+    health:
+      show-details: always
+
+# Eureka client setup (inherited by all services)
+eureka:
+  client:
+    service-url:
+      defaultZone: http://${app.security.eureka.username}:${app.security.eureka.password}@${EUREKA_HOST:localhost}:${EUREKA_PORT:8761}/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+# Secure Eureka access
+app:
+  security:
+    eureka:
+      username: eureka-client
+      password: '{cipher}9517c11dcf808dfc1647ed1044261d4921806a838c0c61a0abd6b9715dfcdcddca45feb54e2d45a853c85c844a131d2627cb1a6baa580b287f2bdb5e62ce028524178f5cad96032265ba261f4049afa4aebb896544f563078a7c3761a86e6c79'
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - [TraceID: %X{X-Correlation-ID}] - %msg%n"
+  level:
+    org:
+      springframework:
+        security: DEBUG
+        web: DEBUG
+    
+    
+test:
+  busrefresh:
+    message: "Initial message from Config Server v2"
+
+
+#=============================================================
+# GLOBAL CONFIGURATION (Inherited by Gateway , Auth , and User Service)
+#=============================================================
+
+jwt:
+  secret: '{cipher}7f6f036715b9725622ac96ed4c186f57b3328be813e68ceeb17aaba0b1ff48af189b7a42d005771c861f450a27e576dcd9e821a8b869ab57335bb1eecb46ab8760f111d94ae6852d11b1209979581e350eedbd0f37382637961e5be211675491'
+  issuer: "http://auth-sit-company-internal"
+  audience: "user-service"
+
+
+internal:
+  gateway:
+    secret: '{cipher}237debd2eb81e5fcc3667c273b9ff2e81036041eee9c1ebbbdb5baad9116ee2f4712a5dbd04d848026b97985d826da2fa946eb6a0909e57763744f61b1b0d86d959212f35de1fb2610d573060154aba3794486a211033af3c1945625ee7b527d'

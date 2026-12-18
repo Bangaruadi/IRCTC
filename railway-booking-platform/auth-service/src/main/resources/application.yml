@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: auth-service
+  config:
+    import: "configserver:${CONFIG_SERVER_URL:http://localhost:8080}"
+  cloud:
+    config:
+      username: ${CONFIG_CLIENT_USERNAME:config-client}
+      password: ${CONFIG_CLIENT_PASSWORD}
+      fail-fast: true
+      request-connect-timeout: 3000
+      request-read-timeout: 5000
+      retry:
+        initial-interval: 1000
+        max-attempts: 12
+        max-interval: 3000
+        multiplier: 1.2

@@ -1,0 +1,15 @@
+server:
+  port: 8761
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    
+  # Only for local/development env
+  server:
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 5000 # Evict disconnected instances every 5 sec

@@ -1,0 +1,59 @@
+PAsswords
+CONFIG_SERVER_ENCRYPT_KEY =fxBANhrBUyEXbsrBQzRYddIQSBTqaNRsgqFMONJvRiGDlSiZauDUAYYYSdSPibAO
+CONFIG_SERVER_ENCRYPT_SALT =1fc84b71d472199de5e0fae60a1ba6ebef7fca71e4635c8f5bfff9f3cacb31a2
+CONFIG_ADMIN_PASSWORD =_yzpH%V0<IaBCt"5bb[p=](o%t^k5FMW
+CONFIG_CLIENT_PASSWORD =yC8r=(00j^"[6mt/0m0~~t!Jv5>~zUjj
+EUREKA_PLAIN_PASSWORD =fxBANhrBUyEXbsrBQzRYddIQSBTqaNRsgqFMONJvRiGDlSiZauDUAYYYSdSPibAO
+JWT_SECRET =D'PgfD-z:bfJ~A7eK%WXeQ\8N",m2+r?8pp05@!NF$+&sAq}nOkNB>R3,138Dr}j
+JWT_INTERNAL_SECRET =d32491476c1b287dae17243cd1b2179b23b225c8a1132cca9f87c4e956292b1f
+
+
+Below commands to run mysql in docker 
+=>docker run --name mysql-container -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 -d mysql:latest
+=>docker exec -it mysql-container mysql -u root -p
+Enter password: root
+=>CREATE USER 'auth'@'%' IDENTIFIED BY 'auth';
+=>GRANT ALL PRIVILEGES ON authdb.* TO 'auth'@'%';
+=>FLUSH PRIVILEGES;
+
+Below commands to run kafka in docker
+=>docker run -d --name kafka-kraft-370 -p 9092:9092 ^
+  -e CLUSTER_ID="5L6g3nShT-eMCtK--X86sw" ^
+  -e KAFKA_NODE_ID=1 ^
+  -e KAFKA_PROCESS_ROLES="broker,controller" ^
+  -e KAFKA_CONTROLLER_QUORUM_VOTERS="1@localhost:9093" ^
+  -e KAFKA_LISTENERS="PLAINTEXT://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093" ^
+  -e KAFKA_ADVERTISED_LISTENERS="PLAINTEXT://kafka-kraft-370:29092,PLAINTEXT_HOST://localhost:9092" ^
+  -e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP="PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT" ^
+  -e KAFKA_INTER_BROKER_LISTENER_NAME="PLAINTEXT" ^
+  -e KAFKA_CONTROLLER_LISTENER_NAMES="CONTROLLER" ^
+  -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 ^
+  -e KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1 ^
+  -e KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1 ^
+  apache/kafka:3.7.0
+
+
+=>docker network create kafka-net
+=>docker network connect kafka-net kafka-kraft-370
+=>docker network connect kafka-net kafka-ui
+
+
+=>docker rm -f kafka-ui
+=>docker run -d --name kafka-ui --network kafka-net -p 8085:8080 ^
+  -e DYNAMIC_CONFIG_ENABLED=true ^
+  -e KAFKA_CLUSTERS_0_NAME=local-kraft ^
+  -e KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka-kraft-370:29092 ^
+  provectuslabs/kafka-ui:latest
+  
+  
+=>docker run -d --name rabbitmq-container -p 5672:5672 -p 15672:15672 -v rabbitmq_data:/var/lib/rabbitmq -e RABBITMQ_DEFAULT_USER=guest -e RABBITMQ_DEFAULT_PASS=guest rabbitmq:3.13-management  
+
+
+#redis-auth is container name
+=>docker run -d --name redis-auth -p 6379:6379 redis:latest
+=>docker exec -it redis-auth redis-cli	
+KEYS blacklist:*
+GET blacklist:at:<jti>
+TTL blacklist:at:<jti>
+GET blacklist:rt_family:<familyId>
+TTL blacklist:rt_family:<familyId>

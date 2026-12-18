@@ -1,0 +1,40 @@
+server:
+  port: ${CONFIG_SERVER_PORT:8080}
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: ${CONFIG_SERVER_SEARCH_LOCATIONS:file:///C:/Users/adity/OneDrive/Desktop/railway-booking-platform/configs}
+
+encrypt:
+  key: ${CONFIG_SERVER_ENCRYPT_KEY}
+  salt: ${CONFIG_SERVER_ENCRYPT_SALT}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,busrefresh
+  endpoint:
+    health:
+      show-details:
+        probes:
+          enabled: true
+
+
+app:
+  security:
+    config-client:
+      username: ${CONFIG-CLIENT-USERNAME:config-client}
+      password: ${CONFIG_CLIENT_PASSWORD:config-client}
+    admin:
+      username: ${CONFIG_ADMIN_USERNAME:config-admin}
+      password: ${CONFIG_ADMIN_PASSWORD:config-admin}
