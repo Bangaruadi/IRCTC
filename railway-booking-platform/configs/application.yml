@@ -7,6 +7,9 @@ spring:
 
 
 management:
+  tracing:
+    sampling:
+      probability: 1.0  #1.0 means trace 100% of requests, in prod you might change that to 0.1 {because we dont need trace all success and fast request so}
   endpoints:
     web:
       exposure:
@@ -39,7 +42,7 @@ app:
 
 logging:
   pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - [TraceID: %X{X-Correlation-ID}] - %msg%n"
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level [${spring.application.name:},%X{traceId:-},%X{spanId:-}] %logger{36} - [CorrelationID: %X{X-Correlation-ID:-}] - %msg%n"
   level:
     org:
       springframework:

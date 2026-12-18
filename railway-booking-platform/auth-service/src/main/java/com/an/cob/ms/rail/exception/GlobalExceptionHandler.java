@@ -1,7 +1,9 @@
 package com.an.cob.ms.rail.exception;
 
+import com.an.cob.ms.rail.util.TracingHelper;
 import io.jsonwebtoken.JwtException;
 import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -15,12 +17,17 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @RestControllerAdvice
+@RequiredArgsConstructor
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    private final TracingHelper tracingHelper;
 
     @ExceptionHandler(IllegalArgumentException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
@@ -78,6 +85,12 @@ public class GlobalExceptionHandler {
         ProblemDetail detail = ProblemDetail.forStatusAndDetail(status, message);
         detail.setProperty("timestamp", Instant.now().toString());
         detail.setProperty("errorCode", code);
+
+        Map<String, Object> traverseId = new HashMap<>();
+        traverseId.put("traceId", tracingHelper.getCurrentTraceId());
+        traverseId.put("spanId", tracingHelper.getCurrentSpanId());
+        detail.setProperties(traverseId);
+
         return detail;
     }
 }
