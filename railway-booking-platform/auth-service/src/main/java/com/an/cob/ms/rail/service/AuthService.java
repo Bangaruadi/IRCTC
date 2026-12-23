@@ -71,7 +71,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtProperties jwtProperties;
     private final JwtService jwtService;
-    // private final UserEventProducer userEventProducer;
+    private final UserEventProducer userEventProducer;
 
     @Transactional
     public UserInfoResponse register(RegisterRequest request) {
@@ -95,7 +95,7 @@ public class AuthService {
 
         try {
             UserCredential user = repository.save(newUser);
-            // userEventProducer.publishUserRegistered(user.getPublicId(), user.getEmail());
+            userEventProducer.publishUserRegistered(user.getPublicId(), user.getUsername(), user.getEmail(), user.getMobile());
             return new UserInfoResponse(
                     user.getId(),
                     user.getUsername(),

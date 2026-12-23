@@ -68,3 +68,10 @@ jwt:
 internal:
   gateway:
     secret: '{cipher}237debd2eb81e5fcc3667c273b9ff2e81036041eee9c1ebbbdb5baad9116ee2f4712a5dbd04d848026b97985d826da2fa946eb6a0909e57763744f61b1b0d86d959212f35de1fb2610d573060154aba3794486a211033af3c1945625ee7b527d'
+
+
+app.kafka.topics:
+  user-events: user-events
+  booking-events: booking-events
+  inventory-events: inventory-events
+  payment-events: payment-events
