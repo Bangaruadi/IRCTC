@@ -1,13 +1,7 @@
 package com.an.cob.ms.rail.service;
 
 import com.an.cob.ms.rail.config.JwtProperties;
-import com.an.cob.ms.rail.dto.LoginRequest;
-import com.an.cob.ms.rail.dto.RefreshRequest;
-import com.an.cob.ms.rail.dto.RegisterRequest;
-import com.an.cob.ms.rail.dto.SendOtpRequest;
-import com.an.cob.ms.rail.dto.SendOtpResponse;
-import com.an.cob.ms.rail.dto.TokenResponse;
-import com.an.cob.ms.rail.dto.UserInfoResponse;
+import com.an.cob.ms.rail.dto.*;
 import com.an.cob.ms.rail.entity.LoginOtp;
 import com.an.cob.ms.rail.entity.RefreshToken;
 import com.an.cob.ms.rail.entity.UserCredential;
@@ -328,6 +322,147 @@ public class AuthService {
     public Map<String, Object> me(String token) {
         return jwtService.validateAccessToken(token);
     }
+
+    /**
+     * Synchronizes contact details (email, mobile) in authdb when user-service emits UserProfileUpdated.
+     * Enforces active-account guard, format validation, uniqueness checks, and old-mobile OTP invalidation.
+     */
+    @Transactional
+    public void syncUserProfileUpdated(UserProfileUpdatedEvent event) {
+        if (event == null || event.userId() == null || event.userId().isBlank()) {
+            log.warn("Ignoring UserProfileUpdated event with missing userId");
+            return;
+        }
+
+        Optional<UserCredential> userOpt = repository.findByPublicId(event.userId());
+        if (userOpt.isEmpty()) {
+            log.warn("No UserCredential found for userId={} while processing UserProfileUpdated; skipping",
+                    event.userId());
+            return;
+        }
+
+        UserCredential user = userOpt.get();
+        if (!user.isEnabled()) {
+            log.warn("Skipping UserProfileUpdated for deactivated userId={}", event.userId());
+            return;
+        }
+
+        String candidateEmail = normalizeEmail(event.email());
+        String candidateMobile = normalizeMobile(event.mobile());
+
+        String emailToApply = null;
+        if (candidateEmail != null && !candidateEmail.equals(user.getEmail())) {
+            if (candidateEmail.length() > 160 || !candidateEmail.matches("^[\\w.+\\-]+@[\\w\\-]+(\\.[\\w\\-]+)+$")) {
+                log.warn("Invalid email format in UserProfileUpdated for userId={}; skipping email update",
+                        event.userId());
+            } else if (repository.existsByEmailAndPublicIdNot(candidateEmail, user.getPublicId())) {
+                log.error("Email conflict in authdb while syncing UserProfileUpdated for userId={}; skipping email update",
+                        event.userId());
+            } else {
+                emailToApply = candidateEmail;
+            }
+        }
+
+        String previousMobile = user.getMobile();
+        String mobileToApply = null;
+        if (candidateMobile != null && !candidateMobile.equals(previousMobile)) {
+            if (!candidateMobile.matches("^[0-9]{10}$")) {
+                log.warn("Invalid mobile format in UserProfileUpdated for userId={}; skipping mobile update",
+                        event.userId());
+            } else if (repository.existsByMobileAndPublicIdNot(candidateMobile, user.getPublicId())) {
+                log.error("Mobile conflict in authdb while syncing UserProfileUpdated for userId={}; skipping mobile update",
+                        event.userId());
+            } else {
+                mobileToApply = candidateMobile;
+            }
+        }
+
+        if (emailToApply == null && mobileToApply == null) {
+            log.debug("No credential contact changes required for userId={}", event.userId());
+            return;
+        }
+
+        user.updateContactDetails(emailToApply, mobileToApply);
+        repository.save(user);
+
+        if (mobileToApply != null && previousMobile != null && !previousMobile.isBlank()) {
+            loginOtpRepository.consumeActiveOtps(previousMobile);
+            log.info("Invalidated active OTPs for previous mobile of userId={} after mobile change", event.userId());
+        }
+
+        log.info("Synchronized UserCredential for userId={} (emailUpdated={}, mobileUpdated={})",
+                event.userId(), emailToApply != null, mobileToApply != null);
+    }
+
+    /**
+     * Deactivates a user's credentials in authdb when user-service emits UserAccountDeactivated.
+     * Banking-grade invalidation:
+     * 1. Marks UserCredential.enabled = false (blocks future login, OTP generation, and token refresh).
+     * 2. Invalidates all active OTPs for the user's mobile.
+     * 3. Revokes all active RefreshToken rows in DB and blacklists their token families in Redis.
+     */
+    @Transactional
+    public void deactivateAccountFromEvent(UserAccountDeactivatedEvent event) {
+        if (event == null || event.userId() == null || event.userId().isBlank()) {
+            log.warn("Ignoring UserAccountDeactivated event with missing userId");
+            return;
+        }
+
+        Optional<UserCredential> userOpt = repository.findByPublicId(event.userId());
+        if (userOpt.isEmpty()) {
+            log.warn("No UserCredential found for userId={} while processing UserAccountDeactivated; skipping",
+                    event.userId());
+            return;
+        }
+
+        UserCredential user = userOpt.get();
+        if (user.isEnabled()) {
+            user.deactivated();
+            repository.save(user);
+        } else {
+            log.info("UserCredential for userId={} is already deactivated; ensuring sessions are revoked",
+                    event.userId());
+        }
+
+        if (user.getMobile() != null && !user.getMobile().isBlank()) {
+            loginOtpRepository.consumeActiveOtps(user.getMobile());
+        }
+
+        List<RefreshToken> activeTokens = refreshTokenRepository.findByUserAndRevokedFalse(user);
+        if (!activeTokens.isEmpty()) {
+            Instant now = Instant.now();
+            activeTokens.forEach(RefreshToken::revoke);
+            refreshTokenRepository.saveAll(activeTokens);
+
+            activeTokens.stream()
+                    .filter(t -> t.getFamilyId() != null && t.getExpiresAt() != null && t.getExpiresAt().isAfter(now))
+                    .collect(java.util.stream.Collectors.toMap(
+                            RefreshToken::getFamilyId,
+                            RefreshToken::getExpiresAt,
+                            (a, b) -> a.isAfter(b) ? a : b
+                    ))
+                    .forEach((familyId, expiresAt) -> blacklistRefreshFamilySafely(familyId, expiresAt, now));
+        }
+
+        log.info("Deactivated UserCredential for userId={} (revokedRefreshTokens={}, reason={})",
+                event.userId(), activeTokens.size(), event.reason());
+    }
+
+    private void blacklistRefreshFamilySafely(String familyId, Instant expiresAt, Instant now) {
+        try {
+            long remainingMillis = Duration.between(now, expiresAt).toMillis();
+            if (remainingMillis <= 0) {
+                return;
+            }
+            String rfFamilyCacheKey = refreshFamilyBlacklistPrefix + familyId;
+            redisTemplate.opsForValue().set(rfFamilyCacheKey, "revoked", Duration.ofMillis(remainingMillis));
+            log.info("Blacklisted refresh token family {} in Redis for {} ms due to account deactivation",
+                    familyId, remainingMillis);
+        } catch (Exception ex) {
+            log.warn("Failed to blacklist refresh token family {} in Redis during deactivation", familyId, ex);
+        }
+    }
+
 
     private static String getString(SignedJWT refreshJwt) throws ParseException {
         String familyId = refreshJwt.getJWTClaimsSet().getStringClaim("family_id");

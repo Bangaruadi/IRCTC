@@ -16,7 +16,7 @@ public class ConfigRefreshTestController {
     private String message;
 
     @GetMapping("/test-config")
-    @PreAuthorize(("hasRole('USER')"))
+    @PreAuthorize("principal.claims['roles']?.contains('ROLE_USER')")
     public String getMessage() {
         return message;
     }

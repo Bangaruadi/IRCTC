@@ -52,7 +52,7 @@ logging:
     
 test:
   busrefresh:
-    message: "Initial message from Config Server v2"
+    message: "Initial message from Config Server v3"
 
 
 #=============================================================

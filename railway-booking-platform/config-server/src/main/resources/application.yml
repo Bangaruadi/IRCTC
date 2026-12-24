@@ -12,7 +12,8 @@ spring:
     config:
       server:
         native:
-          search-locations: ${CONFIG_SERVER_SEARCH_LOCATIONS:file:///C:/Users/adity/OneDrive/Desktop/railway-booking-platform/configs}
+          # Supports running from the repo root (./configs) as well as inside the config-server module folder (../configs)
+          search-locations: ${CONFIG_SERVER_SEARCH_LOCATIONS:file:./configs,file:../configs}
 
 encrypt:
   key: ${CONFIG_SERVER_ENCRYPT_KEY}

@@ -12,4 +12,6 @@ public interface RefreshTokenRepository extends JpaRepository<RefreshToken, Long
     Optional<RefreshToken> findByTokenId(String tokenId);
 
     List<RefreshToken> findByFamilyId(String familyId);
+
+    List<RefreshToken> findByUserAndRevokedFalse(com.an.cob.ms.rail.entity.UserCredential user);
 }

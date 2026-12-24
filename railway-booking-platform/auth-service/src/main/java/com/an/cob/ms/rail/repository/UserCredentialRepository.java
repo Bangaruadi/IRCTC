@@ -17,5 +17,11 @@ public interface UserCredentialRepository extends JpaRepository<UserCredential, 
 
     boolean existsByMobile(String mobile);
 
+    Optional<UserCredential> findByMobile(String mobile);
+
     Optional<UserCredential> findByPublicId(String publicId);
+
+    boolean existsByEmailAndPublicIdNot(String email,String publicId);
+
+    boolean existsByMobileAndPublicIdNot(String mobile,String publicId);
 }

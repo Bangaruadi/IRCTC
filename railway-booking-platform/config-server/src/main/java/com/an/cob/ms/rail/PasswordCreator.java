@@ -9,14 +9,14 @@ public class PasswordCreator {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     private static final String ALPHANUMERIC =
-            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+                    "0123456789";
 
     private static final String ALPHANUMERIC_WITH_SPECIAL_CHARS =
             "abcdefghijklmnopqrstuvwxyz" +
                     "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
                     "0123456789" +
-                    "!@#$%^&*()-_=+[]{};:'\",.<>/?\\|`~";
-
+                    "!#^*()-_+[]{},.?~";
 
     public static void main(String[] args) throws IOException, InterruptedException {
         final String configServerEncryptKey = generateRandomString(64, ALPHANUMERIC);
@@ -27,16 +27,15 @@ public class PasswordCreator {
         final String jwtSecret = generateRandomString(64, ALPHANUMERIC_WITH_SPECIAL_CHARS);
         final String jwtInternalSecret = generateRandomHex(32);
 
-        System.out.println("CONFIG_SERVER_ENCRYPT_KEY =" + configServerEncryptKey);
-        System.out.println("CONFIG_SERVER_ENCRYPT_SALT =" + configServerEncryptSalt);
-        System.out.println("CONFIG_ADMIN_PASSWORD =" + configAdminPassword);
-        System.out.println("CONFIG_CLIENT_PASSWORD =" + configClientPassword);
-        System.out.println("EUREKA_PLAIN_PASSWORD =" + eurekaPlainPassword);
-        System.out.println("JWT_SECRET =" + jwtSecret);
-        System.out.println("JWT_INTERNAL_SECRET ="+jwtInternalSecret);
+        System.out.println("CONFIG_SERVER_ENCRYPT_KEY=" + configServerEncryptKey);
+        System.out.println("CONFIG_SERVER_ENCRYPT_SALT=" + configServerEncryptSalt);
+        System.out.println("CONFIG_ADMIN_PASSWORD=" + configAdminPassword);
+        System.out.println("CONFIG_CLIENT_PASSWORD=" + configClientPassword);
+        System.out.println("EUREKA_PLAIN_PASSWORD=" + eurekaPlainPassword);
+        System.out.println("JWT_SECRET=" + jwtSecret);
+        System.out.println("JWT_INTERNAL_SECRET=" + jwtInternalSecret);
 
-
-        //setEnvironmentVariable("CONFIG_SERVER_ENCRYPT_KEY",configServerEncryptKey);
+        //setEnvironmentVariable("CONFIG_SERVER_ENCRYPT_KEY", configServerEncryptKey);
     }
 
     private static String generateRandomString(int length, String chars) {

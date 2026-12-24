@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -112,6 +113,17 @@ public class UserCredential {
 
     public boolean isLockedAt(Instant now) {
         return lockedUntil != null && lockedUntil.isAfter(now);
+    }
+
+    public void updateContactDetails(String email, String mobile){
+        if(StringUtils.isNotBlank(email) && StringUtils.isNotBlank(mobile)){
+            this.email = email;
+            this.mobile = mobile;
+        }
+    }
+
+    public void deactivated(){
+        this.enabled = false;
     }
 
     @PrePersist
