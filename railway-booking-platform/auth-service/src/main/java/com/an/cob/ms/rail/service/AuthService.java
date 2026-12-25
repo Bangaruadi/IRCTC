@@ -47,6 +47,9 @@ public class AuthService {
     @Value("${app.security.refresh-family-blacklist-prefix:blacklist:rt_family:}")
     private String refreshFamilyBlacklistPrefix;
 
+    @Value("${app.security.user-blacklist-prefix:blacklist:user:}")
+    private String userBlacklistPrefix;
+
     private static final int MAX_FAILED_ATTEMPTS = 5;
     private static final long LOCK_MINUTES = 15;
     private static final long OTP_TTL_SECONDS = 300;
@@ -428,6 +431,9 @@ public class AuthService {
             loginOtpRepository.consumeActiveOtps(user.getMobile());
         }
 
+        //Immediately invalidate ALL Active stateless access tokens for this user across all devices
+        blacklistUserAccessTokensSafely(user.getPublicId(),Instant.now());
+
         List<RefreshToken> activeTokens = refreshTokenRepository.findByUserAndRevokedFalse(user);
         if (!activeTokens.isEmpty()) {
             Instant now = Instant.now();
@@ -460,6 +466,20 @@ public class AuthService {
                     familyId, remainingMillis);
         } catch (Exception ex) {
             log.warn("Failed to blacklist refresh token family {} in Redis during deactivation", familyId, ex);
+        }
+    }
+
+    private void blacklistUserAccessTokensSafely(String userId,Instant revokedAt){
+        try{
+            long ttlMs = jwtProperties.expirationMs();
+            if(ttlMs <= 0 ){
+                return;
+            }
+            String userCacheKey = userBlacklistPrefix + userId;
+            redisTemplate.opsForValue().set(userCacheKey,String.valueOf(revokedAt.getEpochSecond()),Duration.ofMillis(ttlMs));
+            log.info("Blacklisted all active access tokens for userId  = {}",userId);
+        } catch (Exception e) {
+            log.warn("Failed to blacklist accesstokens will deactivating the user {}",userId);
         }
     }
 

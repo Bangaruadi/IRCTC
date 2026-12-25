@@ -1,0 +1,6 @@
+#Ignore everything except built spring Boot Fat Jars to keep Docker build context tiny and fast
+
+*
+!*/target/*.jar
+*/*.jar.original
+**/target/*.jar.original

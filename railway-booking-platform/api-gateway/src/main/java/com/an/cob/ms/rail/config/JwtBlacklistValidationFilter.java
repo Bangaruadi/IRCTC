@@ -6,6 +6,7 @@ import com.nimbusds.jwt.SignedJWT;
 import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
@@ -51,6 +52,9 @@ public class JwtBlacklistValidationFilter implements GlobalFilter, Ordered {
     @Value("${app.security.blacklist-prefix:blacklist:at:}")
     private String blacklistPrefix;
 
+    @Value("${app.security.user-blacklist-prefix:blacklist:user:}")
+    private String userBlacklistPrefix;
+
 
     @Value("${app.security.blacklist-timeout-ms:150}")
     private long timeoutMs;
@@ -68,9 +72,11 @@ public class JwtBlacklistValidationFilter implements GlobalFilter, Ordered {
         }
 
         final String jti;
+        final String subject;
         try {
             SignedJWT signedJWT = SignedJWT.parse(token);
             jti = signedJWT.getJWTClaimsSet().getJWTID();
+            subject = signedJWT.getJWTClaimsSet().getSubject();
         } catch (ParseException ex) {
             log.warn("Malformed JWT structure on path={}", path);
             return writeError(exchange, HttpStatus.UNAUTHORIZED, "ERR_MALFORMED_TOKEN", "Malformed bearer token");
@@ -80,13 +86,26 @@ public class JwtBlacklistValidationFilter implements GlobalFilter, Ordered {
             return writeError(exchange, HttpStatus.UNAUTHORIZED, "ERR_MISSING_JTI", "Token missing jti claim");
         }
 
-        return redisTemplate.hasKey(blacklistPrefix + jti)
+        //1. Prepare 2 non-blocking Redis checks
+        Mono<Boolean> isTokenRevoked = redisTemplate.hasKey(blacklistPrefix + jti);  // for logout
+        Mono<Boolean> isUserDeactivated = StringUtils.isNotBlank(subject) ? redisTemplate.hasKey(userBlacklistPrefix + subject) : Mono.just(false); //for deactivated
+
+        //2. Run Both Redis checks in parallel and combine results into pair (tuple)
+        return Mono.zip(isTokenRevoked , isUserDeactivated)
+                //3. DOnt wait more than 150ms if Redis is slow/down
                 .timeout(Duration.ofMillis(timeoutMs))
-                .flatMap(isBlacklisted -> {
-                    if (Boolean.TRUE.equals(isBlacklisted)) {
+
+                //4. {important} Inspect both booleans
+                .flatMap(tuple -> {
+                    if (Boolean.TRUE.equals(tuple.getT1())) {
                         meterRegistry.counter("auth.blacklist.hit").increment();
                         log.warn("Rejected revoked token jti={} path={}", jti, path);
                         return writeError(exchange, HttpStatus.UNAUTHORIZED, "ERR_REVOKED_TOKEN", "Token has been revoked");
+                    }
+                    if(Boolean.TRUE.equals(tuple.getT2())){
+                        meterRegistry.counter("auth.blacklist.user.hit").increment();
+                        log.warn("Rejected token for deactivated user {} and path={}",subject,path);
+                        return writeError(exchange, HttpStatus.UNAUTHORIZED, "ERR_ACCOUNT_DEACTIVATED", "Account has been deactivated");
                     }
                     meterRegistry.counter("auth.blacklist.miss").increment();
                     return chain.filter(exchange);
