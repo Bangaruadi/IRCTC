@@ -36,6 +36,8 @@ spring:
           uri: lb://inventory-service
           predicates:
             - Path=/api/v1/inventory/**
+          filters:
+              - GatewayIdentityFilter
         
         - id: booking-service
           uri: lb://booking-service

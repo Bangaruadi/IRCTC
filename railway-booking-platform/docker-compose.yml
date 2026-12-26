@@ -22,6 +22,7 @@ services:
       - mysql_data:/var/lib/mysql
       - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
       - ./docker/mysql/01-auth.sql:/docker-entrypoint-initdb.d/01-auth.sql:ro
+      - ./docker/mysql/02-inventory-seed.sql:/docker-entrypoint-initdb.d/02-inventory-seed.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
       interval: 10s
@@ -274,6 +275,8 @@ services:
       mysql:
         condition: service_healthy
       kafka:
+        condition: service_healthy
+      redis:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
