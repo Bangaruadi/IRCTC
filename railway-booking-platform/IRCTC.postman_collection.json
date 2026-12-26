@@ -1,0 +1,1706 @@
+{
+  "info": {
+    "_postman_id": "92b81cd1-ec78-498e-aa6f-586f95fabfd0",
+    "name": "IRCTC",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "6321895"
+  },
+  "item": [
+    {
+      "name": "config-server",
+      "item": [
+        {
+          "name": "auth-service/default",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "config-admin",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "1]I2$[^6H>ORsLMcf+N*/nC!\\X%<$'1l",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/auth-service/default",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "auth-service",
+                "default"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "encrypt",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "config-admin",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{auth_password_0hhm}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "d32491476c1b287dae17243cd1b2179b23b225c8a1132cca9f87c4e956292b1f",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/encrypt",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "encrypt"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": " http://localhost:8080/actuator/busrefresh",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "config-admin",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "_yzpH%V0<IaBCt\"5bb[p=](o%t^k5FMW",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/actuator/busrefresh",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "actuator",
+                "busrefresh"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "auth-service",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"dockercompose1\",\r\n  \"email\": \"dockercompose1@gmsil.com\",\r\n  \"mobile\": \"0000000001\",\r\n  \"password\": \"BangaruAdiBangaru@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sendOtp",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"mobile\": \"4312567890\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/auth/send-otp",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "auth",
+                "send-otp"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"BangaruAdiBangaru\",\r\n  \"email\": \"BangaruAdiBangaru@gmsil.com\",\r\n  \"mobile\": \"4312567890\",\r\n  \"password\": \"BangaruAdiBangaru@123\",\r\n  \"otp\": \"584757\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "me",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0s1b}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8086/auth/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "refresh",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0w6m}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n        \"refreshToken\": \"{{json_web_token_0xac}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/auth/refresh",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "auth",
+                "refresh"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0w6m}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n     \"refreshToken\": \"{{json_web_token_0xac}}\"   \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/auth/logout",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "user-service",
+      "item": [
+        {
+          "name": "test-config {bus-Refresh}",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_11n5}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/test-config",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "test-config"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJpcmN0Yy1hdXRoLXNlcnZpY2UiLCJhdWQiOlsiaXJjdGMtcGxhdGZvcm0iXSwic3ViIjoiNDllYTU5YjAtZTIxZC00N2FkLWIwODktZDAxNzUyNTgwNjQ1IiwiZW1haWwiOiJzYW5kaHlhNkBnbXNpbC5jb20iLCJyb2xlIjoiVVNFUiIsInR5cCI6ImFjY2VzcyIsImlhdCI6MTc5NzE3MDY1OSwiZXhwIjoxNzk3MTcyNDU5fQ.vphAUywPVQEOkCJdbrQz5eV0GJj28hpqY56Y5Flt6dtmuoO0ZAWnMJC13N-V3j6MG06g-fCCdXiqhn1tsd7Zgg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fullName\": \"Sandhya Aditya\",\r\n  \"dateOfBirth\": \"1999-01-01\",\r\n  \"address\": \"Agrahara\",\r\n  \"email\": \"sandhyaBangaru@gmail.com\",\r\n  \"mobile\": \"0000000000\",\r\n  \"nationality\": \"INDIAN\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9003/api/v1/users/49ea59b0-e21d-47ad-b089-d01752580645",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9003",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "49ea59b0-e21d-47ad-b089-d01752580645"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "travel-preferences",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJpcmN0Yy1hdXRoLXNlcnZpY2UiLCJhdWQiOlsiaXJjdGMtcGxhdGZvcm0iXSwic3ViIjoiNDllYTU5YjAtZTIxZC00N2FkLWIwODktZDAxNzUyNTgwNjQ1IiwiZW1haWwiOiJzYW5kaHlhNkBnbXNpbC5jb20iLCJyb2xlIjoiVVNFUiIsInR5cCI6ImFjY2VzcyIsImlhdCI6MTc5NzE3MDY1OSwiZXhwIjoxNzk3MTcyNDU5fQ.vphAUywPVQEOkCJdbrQz5eV0GJj28hpqY56Y5Flt6dtmuoO0ZAWnMJC13N-V3j6MG06g-fCCdXiqhn1tsd7Zgg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"travelClass\": \"SL\",\r\n  \"berthPreference\": \"LOWER\",\r\n  \"foodPreference\": \"VEG\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9003/api/v1/users/49ea59b0-e21d-47ad-b089-d01752580645/travel-preferences",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9003",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "49ea59b0-e21d-47ad-b089-d01752580645",
+                "travel-preferences"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "concession-cards",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJpcmN0Yy1hdXRoLXNlcnZpY2UiLCJhdWQiOlsiaXJjdGMtcGxhdGZvcm0iXSwic3ViIjoiNDllYTU5YjAtZTIxZC00N2FkLWIwODktZDAxNzUyNTgwNjQ1IiwiZW1haWwiOiJzYW5kaHlhNkBnbXNpbC5jb20iLCJyb2xlIjoiVVNFUiIsInR5cCI6ImFjY2VzcyIsImlhdCI6MTc5NzE3MDY1OSwiZXhwIjoxNzk3MTcyNDU5fQ.vphAUywPVQEOkCJdbrQz5eV0GJj28hpqY56Y5Flt6dtmuoO0ZAWnMJC13N-V3j6MG06g-fCCdXiqhn1tsd7Zgh",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"concessionType\": \"SENIOR_CITIZEN\",\r\n  \"cardNumber\": \"string\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9003/api/v1/users/49ea59b0-e21d-47ad-b089-d01752580645/concession-cards",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9003",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "49ea59b0-e21d-47ad-b089-d01752580645",
+                "concession-cards"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "5. Get Auto Created Profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_03dh}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"BangaruAdiBangaru\",\r\n  \"email\": \"BangaruAdiBangaru@gmsil.com\",\r\n  \"mobile\": \"4312567890\",\r\n  \"password\": \"BangaruAdiBangaru@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "aaeb16a9-9361-46f4-9288-37caba5f35c4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "6. Update Full Profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0zaf}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"fullName\": \"Aditya Trying Something\",\r\n  \"email\": \"profileUpdate1@gmsil.com\",\r\n  \"mobile\": \"0000000013\",\r\n  \"dateOfBirth\": \"1994-12-06\",\r\n  \"nationality\": \"INDIAN\",\r\n  \"defaultBirthPreference\": \"LOWER\",\r\n  \"defaultTravelClass\": \"AC_2A\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/38595ffd-c0e5-4dff-883e-6285b25aad57",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "38595ffd-c0e5-4dff-883e-6285b25aad57"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "7. Get Travel Preferences",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0yzg}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/travel-preferences",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "aaeb16a9-9361-46f4-9288-37caba5f35c4",
+                "travel-preferences"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "8. Update Travel Preferences Only",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_03dh}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"defaultBirthPreference\": \"SIDE_LOWER\",\r\n  \"defaultTravelClass\": \"AC_1A\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/travel-preferences",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "aaeb16a9-9361-46f4-9288-37caba5f35c4",
+                "travel-preferences"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "9. Add Passenger",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_00s0}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"string1\",\r\n  \"age\": 31,\r\n  \"gender\": \"FEMALE\",\r\n  \"birthPreference\": \"LOWER\",\r\n  \"idType\": \"AADHAAR\",\r\n  \"idNumber\": \"0987654321\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/d8a4b307-4627-4b17-95df-c9e3b6824cd0/passengers",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "d8a4b307-4627-4b17-95df-c9e3b6824cd0",
+                "passengers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11. List Saved Passengers",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_032b}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/passengers",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "aaeb16a9-9361-46f4-9288-37caba5f35c4",
+                "passengers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12. Update Passenger #1",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_032b}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"string\",\r\n  \"age\": 120,\r\n  \"gender\": \"MALE\",\r\n  \"birthPreference\": \"LOWER\",\r\n  \"idType\": \"AADHAAR\",\r\n  \"idNumber\": \"string\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/passengers/6ffa6d56-7f79-42ab-a85b-f24aec5938d1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "aaeb16a9-9361-46f4-9288-37caba5f35c4",
+                "passengers",
+                "6ffa6d56-7f79-42ab-a85b-f24aec5938d1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "13. Add Concession Card",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_04d6}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"cardType\": \"SENIOR_CITIZEN\",\r\n  \"cardNumber\": \"string\",\r\n  \"expiryDate\": \"2027-12-24\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/concession-cards",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "aaeb16a9-9361-46f4-9288-37caba5f35c4",
+                "concession-cards"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "15. List Concession Cards",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_04d6}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/concession-cards",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "aaeb16a9-9361-46f4-9288-37caba5f35c4",
+                "concession-cards"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "16. Get Booking History Summary (Feign -> booking-Service) [Fall Back Verification]",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_04d6}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/booking-history-summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "aaeb16a9-9361-46f4-9288-37caba5f35c4",
+                "booking-history-summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "17. Get Aggregate Dashboard (Feign -> booking-Service + payment-service) [Fall Back Verification]",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_04d6}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/dashboard",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "aaeb16a9-9361-46f4-9288-37caba5f35c4",
+                "dashboard"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "22. IDOR Protection check (Different userId than JWT sub)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_04d6}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/aaeb16a9-0000-46f4-9288-37caba5f35c4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "aaeb16a9-0000-46f4-9288-37caba5f35c4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "23. Direct Access Blocked",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_04d6}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8082/api/v1/users/aaeb16a9-0000-46f4-9288-37caba5f35c4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "aaeb16a9-0000-46f4-9288-37caba5f35c4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "24. Deactivated Account",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0s1b}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"reason\" : \"Testing - account deactivation workflow\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/v1/users/b8c4e612-a9a3-419b-9be2-80f61e25a67e/deactivate",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "b8c4e612-a9a3-419b-9be2-80f61e25a67e",
+                "deactivate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "inventory-service",
+      "item": [
+        {
+          "name": "1. Forbidden Direct invocation blocked",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0gq7}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/v1/stations/search?q=del",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "v1",
+                "stations",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "del"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3. Station Detail & Halting Trains",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0h4k}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/stations/NDLS",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "stations",
+                "NDLS"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2. Station Auto Complete",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0h4k}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/stations/search?q=del",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "stations",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "del"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "4. Trains Between Stations",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0h4k}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/trains/between-stations?from=NDLS&to=MMCT",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "trains",
+                "between-stations"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "NDLS"
+                },
+                {
+                  "key": "to",
+                  "value": "MMCT"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "5. Train Detail",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_10js}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/trains/12952",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "trains",
+                "12952"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "6. Train Route",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/trains/12952/route",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "trains",
+                "12952",
+                "route"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "7. Fare Calculation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/trains/12952/fare?from=NDLS&to=MMCT&class=AC_3A&quota=GN",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "trains",
+                "12952",
+                "fare"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "NDLS"
+                },
+                {
+                  "key": "to",
+                  "value": "MMCT"
+                },
+                {
+                  "key": "class",
+                  "value": "AC_3A"
+                },
+                {
+                  "key": "quota",
+                  "value": "GN"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "7b. Fare Calculation for Tatkal",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/trains/12952/fare?from=NDLS&to=MMCT&class=AC_3A&quota=TQ",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "trains",
+                "12952",
+                "fare"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "NDLS"
+                },
+                {
+                  "key": "to",
+                  "value": "MMCT"
+                },
+                {
+                  "key": "class",
+                  "value": "AC_3A"
+                },
+                {
+                  "key": "quota",
+                  "value": "TQ"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "8. Paginated Train Search with Live Availability & L1 Redis Cache",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/trains/search?from=NDLS&to=MMCT&date=2026-12-27&travelClass=AC_3A&quota=GN&page=0&size=20",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "trains",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "NDLS"
+                },
+                {
+                  "key": "to",
+                  "value": "MMCT"
+                },
+                {
+                  "key": "date",
+                  "value": "2026-12-27"
+                },
+                {
+                  "key": "travelClass",
+                  "value": "AC_3A"
+                },
+                {
+                  "key": "quota",
+                  "value": "GN"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "9. Quota Availability",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0f6c}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/12952/2026-12-27/AC_3A",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "12952",
+                "2026-12-27",
+                "AC_3A"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10. Coach Map & Segment Bitmask Verification with Full Route {Seat 16 has Status: \"BOOKED\"}",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0f6c}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/12952/2026-12-27/coach-map?from=NDLS&to=MMCT",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "12952",
+                "2026-12-27",
+                "coach-map"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "NDLS"
+                },
+                {
+                  "key": "to",
+                  "value": "MMCT"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10b. Coach Map & Segment Bitmask Verification with Half Route {Seat 16 has Status: \"AVAILABLE\"}",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0m1y}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/12952/2026-12-27/coach-map?from=KOTA&to=MMCT",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "12952",
+                "2026-12-27",
+                "coach-map"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "KOTA"
+                },
+                {
+                  "key": "to",
+                  "value": "MMCT"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11. Lock Seats",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_00s0}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"bookingId\": \"BKG-TEST-003\",\r\n    \"userId\": \"d8a4b307-4627-4b17-95df-c9e3b6824cd0\",\r\n    \"trainNo\": \"12952\",\r\n    \"journeyDate\": \"2026-12-27\",\r\n    \"fromStation\": \"NDLS\",\r\n    \"toStation\": \"MMCT\",\r\n    \"travelClass\": \"AC_3A\",\r\n    \"quota\": \"GN\",\r\n    \"passengerIds\": [\r\n        \"41758ff5-9a83-4761-8112-015991287706\"\r\n    ],\r\n    \"seats\": [\r\n        {\r\n            \"coach\": \"B1\",\r\n            \"seatNo\": 4\r\n        },\r\n        {\r\n            \"coach\": \"B1\",\r\n            \"seatNo\": 5\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/lock",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "lock"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11b. Lock Seats Duplicate",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"bookingId\": \"BKG-TEST-002\",\r\n    \"userId\": \"d8a4b307-4627-4b17-95df-c9e3b6824cd0\",\r\n    \"trainNo\": \"12952\",\r\n    \"journeyDate\": \"2026-12-27\",\r\n    \"fromStation\": \"NDLS\",\r\n    \"toStation\": \"MMCT\",\r\n    \"travelClass\": \"AC_3A\",\r\n    \"quota\": \"GN\",\r\n    \"passengerIds\": [\r\n        \"a18e44c7-809a-4d40-b109-4498bab8e230\"\r\n    ],\r\n    \"seats\": [\r\n        {\r\n            \"coach\": \"B1\",\r\n            \"seatNo\": 1\r\n        },\r\n        {\r\n            \"coach\": \"B1\",\r\n            \"seatNo\": 2\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/lock",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "lock"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12. Delete Lock from Seat or release seat from Lock",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_00s0}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8086/api/v1/inventory/lock/LOCK-EA6BB1BE13244A7E",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8086",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "lock",
+                "LOCK-EA6BB1BE13244A7E"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "auth_password_0hhm",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_00dj",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1ecv",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_17ch",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0d95",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0v7l",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_10ru",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0yzg",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_11n5",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0w6m",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0xac",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_03dh",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_032b",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_04d6",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0u5z",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0zaf",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0s1b",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0gq7",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0h4k",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_10js",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0f6c",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0m1y",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_00s0",
+      "secret": true
+    }
+  ]
+}
