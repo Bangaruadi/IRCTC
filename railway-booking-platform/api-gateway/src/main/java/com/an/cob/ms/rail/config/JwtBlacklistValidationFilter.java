@@ -42,7 +42,11 @@ public class JwtBlacklistValidationFilter implements GlobalFilter, Ordered {
             "/api/v1/auth/register",
             "/api/v1/auth/send-otp",
             "/api/v1/auth/refresh",
-            "/actuator/**"
+            "/actuator/**",
+            "/api/v1/payments/webhook/**",
+            "/api/v1/payments/checkout/**",
+            "/api/v1/payments/simulator/**",
+            "/api/v1/payments/methods"
     );
 
     private final ReactiveStringRedisTemplate redisTemplate;

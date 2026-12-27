@@ -43,11 +43,15 @@ spring:
           uri: lb://booking-service
           predicates:
             - Path=/api/v1/bookings/**
+          filters:
+            - GatewayIdentityFilter
         
         - id: payment-service
           uri: lb://payment-service
           predicates:
             - Path=/api/v1/payments/**
+          filters:
+            - GatewayIdentityFilter
   
 
 # Resilience4j Global Settings

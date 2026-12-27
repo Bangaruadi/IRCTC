@@ -41,7 +41,6 @@ spring:
       properties:
         spring.json.add.type.headers: false
 
-# TODO: Add Redis configuration (spring.data.redis)
 # TODO: Add Liquibase or Flyway migration configuration
 
 

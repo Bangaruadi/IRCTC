@@ -32,6 +32,8 @@ spring:
       properties:
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
         spring.json.trusted.packages: "*"
+        spring.json.value.default.type: com.an.cob.ms.rail.dto.DomainEvent
+        spring.json.use.type.headers: false
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -40,4 +42,66 @@ spring:
         spring.json.add.type.headers: false
 
 # TODO: Add Redis configuration (spring.data.redis)
-# TODO: Add Liquibase or Flyway migration configuration
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+      timeout: 2s
+
+
+app:
+  booking:
+    seat-hold-ttl-seconds: 300
+    idempotency-ttl-seconds: 86400
+    max-passenger-per-booking: 6
+    max-tatkal-passengers-per-booking: 6
+    outbox-poll-ms: 2000
+    outbox-batch-size: 50
+    expiry-sweep-ms: 5000
+    ticket-s3-base-url: ${TICKET_S3_BASE_URL:}
+    ticket-presign-ttl-seconds: 900
+
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10                      # Evaluate past 10 calls
+        minimumNumberOfCalls: 5                    # Min calls before calculating error rate
+        failureRateThreshold: 50                   # Trip circuit if 50% of calls fail
+        waitDurationInOpenState: 15s               # Wait 15 seconds before trying half-open
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        ignoreExceptions:
+          - com.an.cob.ms.rail.exception.ForbiddenAccessException
+          - com.an.cob.ms.rail.exception.BusinessRuleException
+          - com.an.cob.ms.rail.exception.IdempotencyConflictException
+          - com.an.cob.ms.rail.exception.BookingStateException
+    instances:
+      inventoryServiceCB:
+        baseConfig: default
+      userServiceCB:
+        baseConfig: default
+      paymentInitiateCB:
+        baseConfig: default
+
+  retry:
+    configs:
+      default:
+        maxAttempts: 2
+        waitDuration: 300ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+        ignoreExceptions:
+          - com.an.cob.ms.rail.exception.ForbiddenAccessException
+          - com.an.cob.ms.rail.exception.BusinessRuleException
+          - com.an.cob.ms.rail.exception.IdempotencyConflictException
+          - com.an.cob.ms.rail.exception.BookingStateException
+    instances:
+      inventoryServiceRetry:
+        baseConfig: default
+      userServiceRetry:
+        baseConfig: default
+      paymentInitiateRetry:
+        baseConfig: default

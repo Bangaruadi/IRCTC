@@ -32,6 +32,8 @@ spring:
       properties:
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
         spring.json.trusted.packages: "*"
+        spring.json.value.default.type: com.an.cob.ms.rail.dto.DomainEvent
+        spring.json.use.type.headers: false
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
@@ -40,4 +42,74 @@ spring:
         spring.json.add.type.headers: false
 
 # TODO: Add Redis configuration (spring.data.redis)
-# TODO: Add Liquibase or Flyway migration configuration
+    # TODO: Add Redis configuration (spring.data.redis)
+    data:
+      redis:
+        host: ${SPRING_REDIS_HOST:localhost}
+        port: ${SPRING_REDIS_PORT:6379}
+        timeout: 2s
+
+
+app:
+  payment:
+    public-gateway-base-url: ${PAYMENT_PUBLIC_BASE_URL:http://localhost:8086}
+    checkout-token-secret: ${PAYMENT_CHECKOUT_TOKEN_SECRET:}
+    razorpay-webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+    payu-webhook-secret: ${PAYU_WEBHOOK_SECRET:}
+    ccavenue-webhook-secret: ${CCAVENUE_WEBHOOK_SECRET:}
+    idempotency-ttl-seconds: 86400
+    session-ttl-seconds: 300
+    rate-limit-per-minute: 10
+    outbox-poll-ms: 2000
+    outbox-batch-size: 50
+    stuck-processing-threshold-seconds: 300
+    stuck-verifier-pool-ms: 60000
+    reconciliation-cron: "0 0 2 * * *"
+    simulator-latency-ms: 800
+
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10                      # Evaluate past 10 calls
+        minimumNumberOfCalls: 5                    # Min calls before calculating error rate
+        failureRateThreshold: 50                   # Trip circuit if 50% of calls fail
+        waitDurationInOpenState: 15s               # Wait 15 seconds before trying half-open
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        ignoreExceptions:
+          - com.an.cob.ms.rail.exception.ForbiddenAccessException
+          - com.an.cob.ms.rail.exception.BusinessRuleException
+          - com.an.cob.ms.rail.exception.PaymentStateException
+          - com.an.cob.ms.rail.exception.InvalidWebhookSignatureException
+    instances:
+      bookingServiceCB:
+        baseConfig: default
+      userServiceCB:
+        baseConfig: default
+      razorpayCB:
+        baseConfig: default
+      payuCB:
+        baseConfig: default
+      ccavenueCB:
+        baseConfig: default
+
+  retry:
+    configs:
+      default:
+        maxAttempts: 2
+        waitDuration: 300ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+        ignoreExceptions:
+          - com.an.cob.ms.rail.exception.ForbiddenAccessException
+          - com.an.cob.ms.rail.exception.BusinessRuleException
+          - com.an.cob.ms.rail.exception.PaymentStateException
+          - com.an.cob.ms.rail.exception.InvalidWebhookSignatureException
+    instances:
+      bookingServiceRetry:
+        baseConfig: default
+      userServiceRetry:
+        baseConfig: default

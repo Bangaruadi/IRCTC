@@ -27,7 +27,12 @@ public class GatewaySecurityConfig {
         return http
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(exchanges -> exchanges
-                        .pathMatchers("/auth/**").permitAll()
+                        .pathMatchers(
+                                "/auth/**",
+                                "/api/v1/payments/webhook/**",
+                                "/api/v1/payments/checkout/**",
+                                "/api/v1/payments/simulator/**",
+                                "/api/v1/payments/methods").permitAll()
                         .anyExchange().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtDecoder(reactiveJwtDecoder)))

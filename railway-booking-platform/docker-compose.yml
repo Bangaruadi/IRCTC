@@ -267,6 +267,8 @@ services:
       MYSQL_HOST: mysql
       MYSQL_PORT: "3306"
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: "6379"
     depends_on:
       config-server:
         condition: service_healthy
@@ -300,6 +302,8 @@ services:
       MYSQL_HOST: mysql
       MYSQL_PORT: "3306"
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: "6379"
     depends_on:
       config-server:
         condition: service_healthy
