@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/send-otp"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: "{\r
+
+    \    \"mobile\": \"9876543210\"\r
+
+    }"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      const r = pm.response.json();
+      if (r.otp) pm.collectionVariables.set("otp", r.otp);
+    language: text/javascript
+order: 2000

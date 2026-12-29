@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/inventory/12952/2026-12-27/AC_3A
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0f6c}}"
+order: 10000

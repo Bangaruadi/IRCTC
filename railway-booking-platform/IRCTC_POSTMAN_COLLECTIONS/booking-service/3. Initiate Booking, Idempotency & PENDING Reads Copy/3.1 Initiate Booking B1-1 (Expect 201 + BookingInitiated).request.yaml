@@ -1,0 +1,63 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/bookings/initiate"
+method: POST
+headers:
+  Content-Type: application/json
+  Idempotency-Key: idem-happy-001
+body:
+  type: text
+  content: "{\r
+
+    \    \"trainNo\": \"12952\",\r
+
+    \    \"journeyDate\": \"{{tomorrow}}\",\r
+
+    \    \"fromStation\": \"NDLS\",\r
+
+    \    \"toStation\": \"MMCT\",\r
+
+    \    \"classCode\": \"AC_3A\",\r
+
+    \    \"quota\": \"GN\",\r
+
+    \    \"amount\": 1850.0,\r
+
+    \    \"passengers\": [\r
+
+    \        {\r
+
+    \            \"passengerId\": \"{{passengerId}}\",\r
+
+    \            \"name\": \"Ravi Kumar\",\r
+
+    \            \"age\": 30,\r
+
+    \            \"gender\": \"MALE\",\r
+
+    \            \"berthPreference\": \"LOWER\"\r
+
+    \        }\r
+
+    \    ],\r
+
+    \    \"seats\": [\r
+
+    \        {\r
+
+    \            \"coach\": \"B1\",\r
+
+    \            \"seatNo\": 1\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      const r = pm.response.json();
+      if (r.bookingId) pm.collectionVariables.set("bookingId", r.bookingId);
+      if (r.paymentGatewayUrl) pm.collectionVariables.set("paymentGatewayUrl", r.paymentGatewayUrl);
+    language: text/javascript
+order: 1000

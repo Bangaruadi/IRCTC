@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/trains/12952/route"
+method: GET
+order: 5000

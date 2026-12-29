@@ -1,0 +1,49 @@
+$kind: collection
+description: ""
+variables:
+  - key: auth_password_0hhm
+    secret: true
+  - key: json_web_token_00dj
+    secret: true
+  - key: json_web_token_1ecv
+    secret: true
+  - key: json_web_token_17ch
+    secret: true
+  - key: json_web_token_0d95
+    secret: true
+  - key: json_web_token_0v7l
+    secret: true
+  - key: json_web_token_10ru
+    secret: true
+  - key: json_web_token_0yzg
+    secret: true
+  - key: json_web_token_11n5
+    secret: true
+  - key: json_web_token_0w6m
+    secret: true
+  - key: json_web_token_0xac
+    secret: true
+  - key: json_web_token_03dh
+    secret: true
+  - key: json_web_token_032b
+    secret: true
+  - key: json_web_token_04d6
+    secret: true
+  - key: json_web_token_0u5z
+    secret: true
+  - key: json_web_token_0zaf
+    secret: true
+  - key: json_web_token_0s1b
+    secret: true
+  - key: json_web_token_0gq7
+    secret: true
+  - key: json_web_token_0h4k
+    secret: true
+  - key: json_web_token_10js
+    secret: true
+  - key: json_web_token_0f6c
+    secret: true
+  - key: json_web_token_0m1y
+    secret: true
+  - key: json_web_token_00s0
+    secret: true

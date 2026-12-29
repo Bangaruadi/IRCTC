@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/bookings/{{bookingId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      const r = pm.response.json();
+      if (r.pnr) pm.collectionVariables.set("pnr", r.pnr);
+    language: text/javascript
+order: 1000

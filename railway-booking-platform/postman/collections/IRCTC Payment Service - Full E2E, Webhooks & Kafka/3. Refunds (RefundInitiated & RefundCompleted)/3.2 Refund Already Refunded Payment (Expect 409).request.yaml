@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/payments/{{paymentId}}/refund"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "amount": 100.00,
+      "reason": "DUPLICATE_REFUND"
+    }
+order: 2000

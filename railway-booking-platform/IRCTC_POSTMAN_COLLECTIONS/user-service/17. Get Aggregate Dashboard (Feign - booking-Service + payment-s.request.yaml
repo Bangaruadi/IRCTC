@@ -1,0 +1,9 @@
+$kind: http-request
+name: 17. Get Aggregate Dashboard (Feign -> booking-Service + payment-service) [Fall Back Verification]
+url: http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/dashboard
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_04d6}}"
+order: 15000

@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/payments/booking/{{lateBookingId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      const r = pm.response.json();
+      if (r.orderId) pm.collectionVariables.set('lateOrderId', r.orderId);
+    language: text/javascript
+order: 2000

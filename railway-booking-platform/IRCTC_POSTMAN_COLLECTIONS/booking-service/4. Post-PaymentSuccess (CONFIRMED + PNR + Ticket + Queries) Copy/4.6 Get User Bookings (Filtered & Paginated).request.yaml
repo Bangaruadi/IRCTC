@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/bookings/user/{{userId}}?status=CONFIRMED&trainNo=12952&page=0&size=20"
+method: GET
+queryParams:
+  status: CONFIRMED
+  trainNo: "12952"
+  page: "0"
+  size: "20"
+order: 6000

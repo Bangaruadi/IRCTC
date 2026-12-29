@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/trains/search?from=NDLS&to=MMCT&date={{tomorrow}}&travelClass=AC_3A&quota=GN&page=0&size=20"
+method: GET
+queryParams:
+  from: NDLS
+  to: MMCT
+  date: "{{tomorrow}}"
+  travelClass: AC_3A
+  quota: GN
+  page: "0"
+  size: "20"
+order: 8000

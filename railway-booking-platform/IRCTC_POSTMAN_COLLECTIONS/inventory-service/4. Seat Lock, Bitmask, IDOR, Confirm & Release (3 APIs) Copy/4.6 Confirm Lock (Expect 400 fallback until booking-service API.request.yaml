@@ -1,0 +1,13 @@
+$kind: http-request
+name: 4.6 Confirm Lock (Expect 400 fallback until booking-service API exists)
+url: "{{baseUrl}}/api/v1/inventory/confirm/{{lockId}}"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "bookingId": "BKG-TEST-001"
+    }
+order: 6000

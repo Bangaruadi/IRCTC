@@ -1,0 +1,8 @@
+$kind: http-request
+name: 3.3 Coach Map KOTA->MMCT (B1-16 is AVAILABLE)
+url: "{{baseUrl}}/api/v1/inventory/12952/{{tomorrow}}/coach-map?from=KOTA&to=MMCT"
+method: GET
+queryParams:
+  from: KOTA
+  to: MMCT
+order: 3000

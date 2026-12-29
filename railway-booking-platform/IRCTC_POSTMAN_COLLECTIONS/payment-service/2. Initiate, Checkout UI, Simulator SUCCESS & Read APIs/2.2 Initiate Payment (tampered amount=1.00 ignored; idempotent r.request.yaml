@@ -1,0 +1,26 @@
+$kind: http-request
+name: 2.2 Initiate Payment (tampered amount=1.00 ignored; idempotent replay)
+url: "{{baseUrl}}/api/v1/payments/initiate"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "bookingId": "{{bookingId}}",
+      "paymentMethod": "UPI",
+      "currency": "INR",
+      "amount": 1.00
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const r = pm.response.json();
+      if (r.paymentId) pm.collectionVariables.set('paymentId', r.paymentId);
+      if (r.orderId) pm.collectionVariables.set('orderId', r.orderId);
+      if (r.gatewayUrl && r.gatewayUrl.includes('token=')) {
+        pm.collectionVariables.set('checkoutToken', r.gatewayUrl.split('token=')[1]);
+      }
+    language: text/javascript
+order: 2000

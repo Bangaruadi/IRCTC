@@ -1,0 +1,11 @@
+$kind: http-request
+name: "3.3 Idempotency Conflict: Same Key & Different Body (Expect 409)"
+url: "{{baseUrl}}/api/v1/bookings/initiate"
+method: POST
+headers:
+  Content-Type: application/json
+  Idempotency-Key: idem-happy-001
+body:
+  type: text
+  content: '{"trainNo": "12952", "journeyDate": "{{tomorrow}}", "fromStation": "NDLS", "toStation": "MMCT", "classCode": "AC_3A", "quota": "GN", "amount": 1999.0, "passengers": [{"passengerId": "{{passengerId}}", "name": "Ravi Kumar", "age": 30, "gender": "MALE", "berthPreference": "LOWER"}], "seats": [{"coach": "B1", "seatNo": 1}]}'
+order: 3000

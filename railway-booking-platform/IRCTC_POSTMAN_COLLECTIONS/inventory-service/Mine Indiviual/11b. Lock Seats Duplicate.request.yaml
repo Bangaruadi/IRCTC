@@ -1,0 +1,51 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/inventory/lock
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"bookingId\": \"BKG-TEST-002\",\r
+
+    \    \"userId\": \"d8a4b307-4627-4b17-95df-c9e3b6824cd0\",\r
+
+    \    \"trainNo\": \"12952\",\r
+
+    \    \"journeyDate\": \"2026-12-27\",\r
+
+    \    \"fromStation\": \"NDLS\",\r
+
+    \    \"toStation\": \"MMCT\",\r
+
+    \    \"travelClass\": \"AC_3A\",\r
+
+    \    \"quota\": \"GN\",\r
+
+    \    \"passengerIds\": [\r
+
+    \        \"a18e44c7-809a-4d40-b109-4498bab8e230\"\r
+
+    \    ],\r
+
+    \    \"seats\": [\r
+
+    \        {\r
+
+    \            \"coach\": \"B1\",\r
+
+    \            \"seatNo\": 1\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"coach\": \"B1\",\r
+
+    \            \"seatNo\": 2\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+order: 14000

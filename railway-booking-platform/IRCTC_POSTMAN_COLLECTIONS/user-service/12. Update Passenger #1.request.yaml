@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/passengers/6ffa6d56-7f79-42ab-a85b-f24aec5938d1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"string\",\r
+
+    \  \"age\": 120,\r
+
+    \  \"gender\": \"MALE\",\r
+
+    \  \"birthPreference\": \"LOWER\",\r
+
+    \  \"idType\": \"AADHAAR\",\r
+
+    \  \"idNumber\": \"string\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_032b}}"
+order: 11000

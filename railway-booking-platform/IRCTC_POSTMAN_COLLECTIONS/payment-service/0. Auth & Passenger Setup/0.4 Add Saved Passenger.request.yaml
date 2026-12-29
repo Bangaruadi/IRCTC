@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/users/{{userId}}/passengers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Ravi Kumar",
+      "age": 30,
+      "gender": "MALE",
+      "birthPreference": "LOWER",
+      "idType": "AADHAAR",
+      "idNumber": "123456789012"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const r = pm.response.json();
+      if (r.passengerId) pm.collectionVariables.set('passengerId', r.passengerId);
+    language: text/javascript
+order: 4000

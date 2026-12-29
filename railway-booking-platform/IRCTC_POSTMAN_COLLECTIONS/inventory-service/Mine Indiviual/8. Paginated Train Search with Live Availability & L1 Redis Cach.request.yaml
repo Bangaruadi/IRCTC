@@ -1,0 +1,13 @@
+$kind: http-request
+name: 8. Paginated Train Search with Live Availability & L1 Redis Cache
+url: http://localhost:8086/api/v1/inventory/trains/search?from=NDLS&to=MMCT&date=2026-12-27&travelClass=AC_3A&quota=GN&page=0&size=20
+method: GET
+queryParams:
+  from: NDLS
+  to: MMCT
+  date: 2026-12-27
+  travelClass: AC_3A
+  quota: GN
+  page: "0"
+  size: "20"
+order: 9000

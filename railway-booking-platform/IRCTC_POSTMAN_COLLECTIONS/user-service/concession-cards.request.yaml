@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:9003/api/v1/users/49ea59b0-e21d-47ad-b089-d01752580645/concession-cards
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"concessionType\": \"SENIOR_CITIZEN\",\r
+
+    \  \"cardNumber\": \"string\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJpcmN0Yy1hdXRoLXNlcnZpY2UiLCJhdWQiOlsiaXJjdGMtcGxhdGZvcm0iXSwic3ViIjoiNDllYTU5YjAtZTIxZC00N2FkLWIwODktZDAxNzUyNTgwNjQ1IiwiZW1haWwiOiJzYW5kaHlhNkBnbXNpbC5jb20iLCJyb2xlIjoiVVNFUiIsInR5cCI6ImFjY2VzcyIsImlhdCI6MTc5NzE3MDY1OSwiZXhwIjoxNzk3MTcyNDU5fQ.vphAUywPVQEOkCJdbrQz5eV0GJj28hpqY56Y5Flt6dtmuoO0ZAWnMJC13N-V3j6MG06g-fCCdXiqhn1tsd7Zgh
+order: 4000

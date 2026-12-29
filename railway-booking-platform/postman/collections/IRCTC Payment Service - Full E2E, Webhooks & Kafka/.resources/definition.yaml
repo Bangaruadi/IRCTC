@@ -1,0 +1,34 @@
+$kind: collection
+description: ""
+variables:
+  baseUrl: http://localhost:8086
+  tomorrow: 2026-12-29
+  razorpaySecret: rzp_test_webhook_secret_2026
+  payuSecret: payu_test_webhook_secret_2026
+  token: ""
+  otp: ""
+  userId: ""
+  passengerId: ""
+  bookingId: ""
+  paymentId: ""
+  orderId: ""
+  checkoutToken: ""
+  failBookingId: ""
+  failPaymentId: ""
+  failOrderId: ""
+  failCheckoutToken: ""
+  whBookingId: ""
+  whOrderId: ""
+  lateBookingId: ""
+  lateOrderId: ""
+  verifyBookingId: ""
+  verifyOrderId: ""
+  verifySignature: ""
+  webhookSignature: ""
+  webhookRawBody: ""
+auth:
+  - id: 0ec0c821-9354-4672-936e-5f0590f4e690
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

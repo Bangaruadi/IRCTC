@@ -1,0 +1,26 @@
+$kind: http-request
+name: "4.3 Bitmask Overlap Fail: B1-16 NDLS->BRC (Expect 409)"
+url: "{{baseUrl}}/api/v1/inventory/lock"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "bookingId": "BKG-SEG-FAIL",
+      "userId": "{{userId}}",
+      "trainNo": "12952",
+      "journeyDate": "{{tomorrow}}",
+      "fromStation": "NDLS",
+      "toStation": "BRC",
+      "travelClass": "AC_3A",
+      "quota": "GN",
+      "seats": [
+        {
+          "coach": "B1",
+          "seatNo": 16
+        }
+      ]
+    }
+order: 3000

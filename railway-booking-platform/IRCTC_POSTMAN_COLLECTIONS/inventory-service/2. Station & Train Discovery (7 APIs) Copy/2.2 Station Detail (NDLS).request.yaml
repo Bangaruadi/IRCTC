@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/stations/NDLS"
+method: GET
+order: 2000

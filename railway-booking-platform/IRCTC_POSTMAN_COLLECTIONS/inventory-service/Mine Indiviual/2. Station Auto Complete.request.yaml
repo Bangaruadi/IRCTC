@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/inventory/stations/search?q=del
+method: GET
+queryParams:
+  q: del
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0h4k}}"
+order: 3000

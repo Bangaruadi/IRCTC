@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/users/d8a4b307-4627-4b17-95df-c9e3b6824cd0/passengers
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"string1\",\r
+
+    \  \"age\": 31,\r
+
+    \  \"gender\": \"FEMALE\",\r
+
+    \  \"birthPreference\": \"LOWER\",\r
+
+    \  \"idType\": \"AADHAAR\",\r
+
+    \  \"idNumber\": \"0987654321\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_00s0}}"
+order: 9000

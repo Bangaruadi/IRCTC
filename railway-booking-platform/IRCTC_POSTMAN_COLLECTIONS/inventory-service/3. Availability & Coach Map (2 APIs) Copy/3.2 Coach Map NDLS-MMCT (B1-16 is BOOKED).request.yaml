@@ -1,0 +1,8 @@
+$kind: http-request
+name: 3.2 Coach Map NDLS->MMCT (B1-16 is BOOKED)
+url: "{{baseUrl}}/api/v1/inventory/12952/{{tomorrow}}/coach-map?from=NDLS&to=MMCT"
+method: GET
+queryParams:
+  from: NDLS
+  to: MMCT
+order: 2000

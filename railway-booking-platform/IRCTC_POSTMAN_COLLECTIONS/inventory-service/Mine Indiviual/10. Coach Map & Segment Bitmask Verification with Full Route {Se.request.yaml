@@ -1,0 +1,12 @@
+$kind: http-request
+name: '10. Coach Map & Segment Bitmask Verification with Full Route {Seat 16 has Status: "BOOKED"}'
+url: http://localhost:8086/api/v1/inventory/12952/2026-12-27/coach-map?from=NDLS&to=MMCT
+method: GET
+queryParams:
+  from: NDLS
+  to: MMCT
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0f6c}}"
+order: 11000

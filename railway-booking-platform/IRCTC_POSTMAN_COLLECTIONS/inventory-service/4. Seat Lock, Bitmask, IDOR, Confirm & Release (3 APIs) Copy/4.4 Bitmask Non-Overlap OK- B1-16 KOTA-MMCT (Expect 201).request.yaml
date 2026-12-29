@@ -1,0 +1,26 @@
+$kind: http-request
+name: "4.4 Bitmask Non-Overlap OK: B1-16 KOTA->MMCT (Expect 201)"
+url: "{{baseUrl}}/api/v1/inventory/lock"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "bookingId": "BKG-SEG-OK",
+      "userId": "{{userId}}",
+      "trainNo": "12952",
+      "journeyDate": "{{tomorrow}}",
+      "fromStation": "KOTA",
+      "toStation": "MMCT",
+      "travelClass": "AC_3A",
+      "quota": "GN",
+      "seats": [
+        {
+          "coach": "B1",
+          "seatNo": 16
+        }
+      ]
+    }
+order: 4000

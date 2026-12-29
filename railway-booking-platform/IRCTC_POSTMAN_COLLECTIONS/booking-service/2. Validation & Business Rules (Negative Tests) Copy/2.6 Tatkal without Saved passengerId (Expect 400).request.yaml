@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/bookings/initiate"
+method: POST
+headers:
+  Content-Type: application/json
+  Idempotency-Key: idem-neg-tq
+body:
+  type: text
+  content: '{"trainNo": "12952", "journeyDate": "{{tomorrow}}", "fromStation": "NDLS", "toStation": "MMCT", "classCode": "AC_3A", "quota": "TQ", "amount": 2200.0, "passengers": [{"name": "Ravi Kumar", "age": 30, "gender": "MALE", "berthPreference": "LOWER"}], "seats": [{"coach": "B1", "seatNo": 1}]}'
+order: 6000

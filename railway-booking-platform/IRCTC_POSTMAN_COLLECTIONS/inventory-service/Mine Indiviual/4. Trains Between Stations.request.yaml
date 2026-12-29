@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/inventory/trains/between-stations?from=NDLS&to=MMCT
+method: GET
+queryParams:
+  from: NDLS
+  to: MMCT
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0h4k}}"
+order: 4000

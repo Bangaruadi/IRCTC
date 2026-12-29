@@ -1,0 +1,10 @@
+$kind: http-request
+name: auth-service/default
+url: http://localhost:8080/auth-service/default
+method: GET
+auth:
+  type: basic
+  credentials:
+    username: config-admin
+    password: 1]I2$[^6H>ORsLMcf+N*/nC!\X%<$'1l
+order: 1000

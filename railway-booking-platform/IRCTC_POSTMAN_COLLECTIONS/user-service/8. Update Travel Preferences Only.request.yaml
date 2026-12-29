@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/travel-preferences
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"defaultBirthPreference\": \"SIDE_LOWER\",\r
+
+    \  \"defaultTravelClass\": \"AC_1A\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_03dh}}"
+order: 8000

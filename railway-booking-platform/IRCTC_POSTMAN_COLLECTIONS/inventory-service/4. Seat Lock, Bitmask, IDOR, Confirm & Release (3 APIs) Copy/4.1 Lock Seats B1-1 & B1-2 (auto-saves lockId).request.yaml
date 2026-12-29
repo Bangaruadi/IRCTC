@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/inventory/lock"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "bookingId": "BKG-TEST-001",
+      "userId": "{{userId}}",
+      "trainNo": "12952",
+      "journeyDate": "{{tomorrow}}",
+      "fromStation": "NDLS",
+      "toStation": "MMCT",
+      "travelClass": "AC_3A",
+      "quota": "GN",
+      "seats": [
+        {
+          "coach": "B1",
+          "seatNo": 1
+        },
+        {
+          "coach": "B1",
+          "seatNo": 2
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+      if (res.lockId) { pm.collectionVariables.set('lockId', res.lockId); }
+    language: text/javascript
+order: 1000

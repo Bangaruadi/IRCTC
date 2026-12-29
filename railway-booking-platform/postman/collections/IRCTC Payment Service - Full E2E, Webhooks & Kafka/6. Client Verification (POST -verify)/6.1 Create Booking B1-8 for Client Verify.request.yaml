@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/bookings/initiate"
+method: POST
+headers:
+  Content-Type: application/json
+  Idempotency-Key: idem-pay-verify-001
+body:
+  type: text
+  content: |-
+    {
+      "trainNo": "12952",
+      "journeyDate": "{{tomorrow}}",
+      "fromStation": "NDLS",
+      "toStation": "MMCT",
+      "classCode": "AC_3A",
+      "quota": "GN",
+      "amount": 1850.00,
+      "passengers": [{ "passengerId": "{{passengerId}}", "name": "Ravi Kumar", "age": 30, "gender": "MALE", "berthPreference": "SIDE_LOWER" }],
+      "seats": [{ "coach": "B1", "seatNo": 8 }]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const r = pm.response.json();
+      if (r.bookingId) pm.collectionVariables.set('verifyBookingId', r.bookingId);
+    language: text/javascript
+order: 1000

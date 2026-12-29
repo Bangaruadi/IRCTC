@@ -1,0 +1,54 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/bookings/initiate"
+method: POST
+headers:
+  Content-Type: application/json
+  Idempotency-Key: idem-neg-same-stn
+body:
+  type: text
+  content: "{\r
+
+    \    \"trainNo\": \"12952\",\r
+
+    \    \"journeyDate\": \"{{tomorrow}}\",\r
+
+    \    \"fromStation\": \"NDLS\",\r
+
+    \    \"toStation\": \"NDLS\",\r
+
+    \    \"classCode\": \"AC_3A\",\r
+
+    \    \"quota\": \"GN\",\r
+
+    \    \"amount\": 1850.0,\r
+
+    \    \"passengers\": [\r
+
+    \        {\r
+
+    \            \"name\": \"Ravi Kumar\",\r
+
+    \            \"age\": 30,\r
+
+    \            \"gender\": \"MALE\",\r
+
+    \            \"berthPreference\": \"LOWER\"\r
+
+    \        }\r
+
+    \    ],\r
+
+    \    \"seats\": [\r
+
+    \        {\r
+
+    \            \"coach\": \"B1\",\r
+
+    \            \"seatNo\": 1\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+order: 2000

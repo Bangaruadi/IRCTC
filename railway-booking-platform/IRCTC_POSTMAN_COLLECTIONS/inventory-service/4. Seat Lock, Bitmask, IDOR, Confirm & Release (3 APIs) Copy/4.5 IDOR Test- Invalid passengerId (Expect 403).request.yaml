@@ -1,0 +1,29 @@
+$kind: http-request
+name: "4.5 IDOR Test: Invalid passengerId (Expect 403)"
+url: "{{baseUrl}}/api/v1/inventory/lock"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "bookingId": "BKG-IDOR-001",
+      "userId": "{{userId}}",
+      "trainNo": "12952",
+      "journeyDate": "{{tomorrow}}",
+      "fromStation": "NDLS",
+      "toStation": "MMCT",
+      "travelClass": "AC_3A",
+      "quota": "GN",
+      "passengerIds": [
+        "fake-passenger-id"
+      ],
+      "seats": [
+        {
+          "coach": "B1",
+          "seatNo": 3
+        }
+      ]
+    }
+order: 5000

@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/inventory/12952/{{tomorrow}}/AC_3A"
+method: GET
+order: 1000

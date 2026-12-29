@@ -1,0 +1,5 @@
+$kind: http-request
+name: "2.11 IDOR: Another User's Payment History (Expect 403)"
+url: "{{baseUrl}}/api/v1/payments/user/other-user-id/history"
+method: GET
+order: 11000

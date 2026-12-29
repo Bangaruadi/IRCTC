@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/trains/between-stations?from=NDLS&to=MMCT"
+method: GET
+queryParams:
+  from: NDLS
+  to: MMCT
+order: 3000

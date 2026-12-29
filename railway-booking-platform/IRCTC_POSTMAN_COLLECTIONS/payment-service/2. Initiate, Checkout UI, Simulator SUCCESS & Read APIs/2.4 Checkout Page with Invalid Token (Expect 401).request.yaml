@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/payments/checkout/{{orderId}}?token=12345.badtoken"
+method: GET
+queryParams:
+  token: 12345.badtoken
+auth:
+  type: noauth
+order: 4000

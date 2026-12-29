@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8086/auth/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"dockercompose6\",\r
+
+    \  \"email\": \"dockercompose6@gmsil.com\",\r
+
+    \  \"mobile\": \"0000001113\",\r
+
+    \  \"password\": \"BangaruAdiBangaru@123\"\r
+
+    }"
+order: 1000

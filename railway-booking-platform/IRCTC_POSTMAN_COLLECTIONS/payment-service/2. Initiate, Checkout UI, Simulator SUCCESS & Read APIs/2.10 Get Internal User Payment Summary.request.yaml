@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/payments/internal/user/{{userId}}/summary"
+method: GET
+order: 10000

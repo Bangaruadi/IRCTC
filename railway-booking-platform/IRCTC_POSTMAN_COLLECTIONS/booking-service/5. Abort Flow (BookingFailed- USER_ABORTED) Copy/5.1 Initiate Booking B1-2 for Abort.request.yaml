@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/bookings/initiate"
+method: POST
+headers:
+  Content-Type: application/json
+  Idempotency-Key: idem-abort-001
+body:
+  type: text
+  content: '{"trainNo": "12952", "journeyDate": "{{tomorrow}}", "fromStation": "NDLS", "toStation": "MMCT", "classCode": "AC_3A", "quota": "GN", "amount": 1850.0, "passengers": [{"passengerId": "{{passengerId}}", "name": "Ravi Kumar", "age": 30, "gender": "MALE", "berthPreference": "UPPER"}], "seats": [{"coach": "B1", "seatNo": 2}]}'
+scripts:
+  - type: afterResponse
+    code: |-
+      const r = pm.response.json();
+      if (r.bookingId) pm.collectionVariables.set("abortBookingId", r.bookingId);
+    language: text/javascript
+order: 1000

@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/passengers
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_032b}}"
+order: 10000

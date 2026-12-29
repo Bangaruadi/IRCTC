@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/inventory/lock/LOCK-EA6BB1BE13244A7E
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_00s0}}"
+order: 15000

@@ -1,0 +1,21 @@
+$kind: http-request
+name: "5.4 Razorpay Webhook: PROCESSING (Auto-Signed HMAC)"
+url: "{{baseUrl}}/api/v1/payments/webhook/razorpay"
+method: POST
+headers:
+  Content-Type: application/json
+  X-Razorpay-Signature: "{{webhookSignature}}"
+body:
+  type: text
+  content: "{{webhookRawBody}}"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const body = JSON.stringify({ eventId: 'evt_rzp_proc_001', event: 'payment.authorised', orderId: pm.collectionVariables.get('whOrderId'), status: 'PROCESSING', paymentMethod: 'UPI' });
+      const sig = CryptoJS.HmacSHA256(body, pm.collectionVariables.get('razorpaySecret')).toString(CryptoJS.enc.Hex);
+      pm.collectionVariables.set('webhookRawBody', body);
+      pm.collectionVariables.set('webhookSignature', sig);
+    language: text/javascript
+order: 4000

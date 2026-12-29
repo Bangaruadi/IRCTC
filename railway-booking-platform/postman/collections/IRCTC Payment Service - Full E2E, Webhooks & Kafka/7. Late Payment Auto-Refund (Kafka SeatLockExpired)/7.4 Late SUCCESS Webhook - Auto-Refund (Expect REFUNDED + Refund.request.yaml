@@ -1,0 +1,21 @@
+$kind: http-request
+name: 7.4 Late SUCCESS Webhook -> Auto-Refund (Expect REFUNDED + Refund Events)
+url: "{{baseUrl}}/api/v1/payments/webhook/razorpay"
+method: POST
+headers:
+  Content-Type: application/json
+  X-Razorpay-Signature: "{{webhookSignature}}"
+body:
+  type: text
+  content: "{{webhookRawBody}}"
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: |-
+      const body = JSON.stringify({ eventId: 'evt_late_pay_901', event: 'payment.captured', orderId: pm.collectionVariables.get('lateOrderId'), providerPaymentId: 'pay_rzp_late_901', status: 'CAPTURED', paymentMethod: 'UPI' });
+      const sig = CryptoJS.HmacSHA256(body, pm.collectionVariables.get('razorpaySecret')).toString(CryptoJS.enc.Hex);
+      pm.collectionVariables.set('webhookRawBody', body);
+      pm.collectionVariables.set('webhookSignature', sig);
+    language: text/javascript
+order: 4000

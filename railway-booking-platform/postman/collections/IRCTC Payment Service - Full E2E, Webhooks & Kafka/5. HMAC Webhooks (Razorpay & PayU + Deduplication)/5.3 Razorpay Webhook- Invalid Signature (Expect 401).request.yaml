@@ -1,0 +1,13 @@
+$kind: http-request
+name: "5.3 Razorpay Webhook: Invalid Signature (Expect 401)"
+url: "{{baseUrl}}/api/v1/payments/webhook/razorpay"
+method: POST
+headers:
+  Content-Type: application/json
+  X-Razorpay-Signature: invalid_signature
+body:
+  type: text
+  content: '{"eventId":"evt_bad_sig","event":"payment.captured","orderId":"{{whOrderId}}","status":"SUCCESS"}'
+auth:
+  type: noauth
+order: 3000

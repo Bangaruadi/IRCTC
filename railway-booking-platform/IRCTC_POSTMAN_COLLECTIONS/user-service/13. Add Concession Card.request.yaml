@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4/concession-cards
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"cardType\": \"SENIOR_CITIZEN\",\r
+
+    \  \"cardNumber\": \"string\",\r
+
+    \  \"expiryDate\": \"2027-12-24\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_04d6}}"
+order: 12000

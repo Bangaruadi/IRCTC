@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: "{\r
+
+    \    \"username\": \"railuser1\",\r
+
+    \    \"email\": \"railuser1@test.com\",\r
+
+    \    \"mobile\": \"9876543210\",\r
+
+    \    \"password\": \"Pass@1234\"\r
+
+    }"
+auth:
+  type: noauth
+order: 1000

@@ -1,0 +1,7 @@
+$kind: http-request
+name: 1.1 Direct Call to :8083 (Expect 403 Forbidden)
+url: http://localhost:8083/api/v1/stations/search?q=del
+method: GET
+queryParams:
+  q: del
+order: 1000

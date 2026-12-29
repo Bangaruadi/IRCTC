@@ -1,0 +1,18 @@
+$kind: http-request
+name: "4.3 Simulator Checkout: UPI Decline (Expect PaymentFailed in Kafka)"
+url: "{{baseUrl}}/api/v1/payments/simulator/process"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "orderId": "{{failOrderId}}",
+      "token": "{{failCheckoutToken}}",
+      "paymentMethod": "UPI",
+      "upiId": "fail@okaxis"
+    }
+auth:
+  type: noauth
+order: 3000

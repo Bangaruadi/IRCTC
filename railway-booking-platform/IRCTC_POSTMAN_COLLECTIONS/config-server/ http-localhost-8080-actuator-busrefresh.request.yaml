@@ -1,0 +1,13 @@
+$kind: http-request
+name: " http://localhost:8080/actuator/busrefresh"
+url: http://localhost:8080/actuator/busrefresh
+method: POST
+body:
+  type: json
+  content: ""
+auth:
+  type: basic
+  credentials:
+    username: config-admin
+    password: _yzpH%V0<IaBCt"5bb[p=](o%t^k5FMW
+order: 3000

@@ -1,0 +1,5 @@
+$kind: http-request
+name: "4.9 IDOR: Read Another User's Bookings (Expect 403)"
+url: "{{baseUrl}}/api/v1/bookings/user/other-user-id"
+method: GET
+order: 9000

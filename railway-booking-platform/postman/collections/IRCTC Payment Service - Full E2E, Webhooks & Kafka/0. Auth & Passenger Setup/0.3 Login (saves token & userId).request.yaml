@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "username": "railuser1",
+      "password": "Pass@1234",
+      "mobile": "9876543210",
+      "otp": "{{otp}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      const r = pm.response.json();
+      if (r.accessToken) {
+        pm.collectionVariables.set('token', r.accessToken);
+        const b64 = r.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        const p = JSON.parse(atob(b64));
+        if (p.sub) pm.collectionVariables.set('userId', p.sub);
+      }
+    language: text/javascript
+order: 3000

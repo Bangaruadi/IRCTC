@@ -1,0 +1,21 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/users/aaeb16a9-9361-46f4-9288-37caba5f35c4
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"BangaruAdiBangaru\",\r
+
+    \  \"email\": \"BangaruAdiBangaru@gmsil.com\",\r
+
+    \  \"mobile\": \"4312567890\",\r
+
+    \  \"password\": \"BangaruAdiBangaru@123\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_03dh}}"
+order: 5000

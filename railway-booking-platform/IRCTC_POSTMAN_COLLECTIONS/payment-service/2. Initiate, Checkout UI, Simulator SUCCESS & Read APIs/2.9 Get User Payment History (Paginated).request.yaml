@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/payments/user/{{userId}}/history?page=0&size=20"
+method: GET
+queryParams:
+  page: "0"
+  size: "20"
+order: 9000

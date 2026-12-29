@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/inventory/trains/12952/route
+method: GET
+order: 6000

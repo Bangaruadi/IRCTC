@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/payments/booking/{{verifyBookingId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      const r = pm.response.json();
+      if (r.orderId) pm.collectionVariables.set('verifyOrderId', r.orderId);
+    language: text/javascript
+order: 2000

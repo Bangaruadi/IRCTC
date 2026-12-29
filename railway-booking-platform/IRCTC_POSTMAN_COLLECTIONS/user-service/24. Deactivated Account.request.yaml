@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/users/b8c4e612-a9a3-419b-9be2-80f61e25a67e/deactivate
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"reason\" : \"Testing - account deactivation workflow\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0s1b}}"
+order: 18000

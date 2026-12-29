@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/inventory/trains/12952
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_10js}}"
+order: 5000

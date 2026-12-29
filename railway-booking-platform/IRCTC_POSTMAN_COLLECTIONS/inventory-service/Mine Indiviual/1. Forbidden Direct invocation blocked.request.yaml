@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8083/api/v1/stations/search?q=del
+method: GET
+queryParams:
+  q: del
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0gq7}}"
+order: 1000

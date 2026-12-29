@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/bookings/pnr/1234567890"
+method: GET
+order: 3000

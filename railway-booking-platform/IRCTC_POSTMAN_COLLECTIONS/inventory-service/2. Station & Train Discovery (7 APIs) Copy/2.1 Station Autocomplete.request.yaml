@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/stations/search?q=del"
+method: GET
+queryParams:
+  q: del
+order: 1000

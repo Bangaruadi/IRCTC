@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8086/auth/refresh
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \        \"refreshToken\": \"{{json_web_token_0xac}}\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0w6m}}"
+order: 5000

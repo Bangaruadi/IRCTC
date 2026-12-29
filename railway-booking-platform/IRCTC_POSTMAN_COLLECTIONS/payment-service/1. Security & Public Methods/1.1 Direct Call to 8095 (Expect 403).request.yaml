@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8095/api/v1/payments/methods
+method: GET
+order: 1000

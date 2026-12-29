@@ -1,0 +1,14 @@
+$kind: http-request
+name: 3.1 Initiate Partial Refund (Expect 200 + RefundInitiated/Completed)
+url: "{{baseUrl}}/api/v1/payments/{{paymentId}}/refund"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "amount": 500.00,
+      "reason": "CUSTOMER_CANCELLED_TICKET"
+    }
+order: 1000

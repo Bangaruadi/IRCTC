@@ -1,0 +1,13 @@
+$kind: http-request
+name: "5.7 PayU Webhook: Invalid Signature (Expect 401)"
+url: "{{baseUrl}}/api/v1/payments/webhook/payu"
+method: POST
+headers:
+  Content-Type: application/json
+  X-PayU-Signature: bad_payu_sig
+body:
+  type: text
+  content: '{"eventId":"evt_payu_bad","orderId":"{{whOrderId}}","status":"SUCCESS"}'
+auth:
+  type: noauth
+order: 7000

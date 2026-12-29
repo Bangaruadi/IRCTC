@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:8080/encrypt
+method: POST
+body:
+  type: json
+  content: d32491476c1b287dae17243cd1b2179b23b225c8a1132cca9f87c4e956292b1f
+auth:
+  type: basic
+  credentials:
+    username: config-admin
+    password: "{{auth_password_0hhm}}"
+order: 2000

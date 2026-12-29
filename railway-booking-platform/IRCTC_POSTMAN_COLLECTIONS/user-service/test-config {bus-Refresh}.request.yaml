@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/users/test-config
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_11n5}}"
+order: 1000

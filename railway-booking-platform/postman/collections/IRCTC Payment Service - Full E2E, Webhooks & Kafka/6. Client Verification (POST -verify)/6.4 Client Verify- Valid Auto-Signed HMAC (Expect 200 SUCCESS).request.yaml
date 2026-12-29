@@ -1,0 +1,23 @@
+$kind: http-request
+name: "6.4 Client Verify: Valid Auto-Signed HMAC (Expect 200 SUCCESS)"
+url: "{{baseUrl}}/api/v1/payments/verify"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "orderId": "{{verifyOrderId}}",
+      "providerPaymentId": "pay_client_001",
+      "signature": "{{verifySignature}}",
+      "paymentMethod": "UPI"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      const data = pm.collectionVariables.get('verifyOrderId') + '|pay_client_001';
+      const sig = CryptoJS.HmacSHA256(data, pm.collectionVariables.get('razorpaySecret')).toString(CryptoJS.enc.Hex);
+      pm.collectionVariables.set('verifySignature', sig);
+    language: text/javascript
+order: 4000

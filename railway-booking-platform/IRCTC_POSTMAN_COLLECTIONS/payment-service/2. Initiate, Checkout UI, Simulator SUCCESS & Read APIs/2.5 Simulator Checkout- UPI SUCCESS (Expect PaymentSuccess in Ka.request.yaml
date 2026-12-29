@@ -1,0 +1,18 @@
+$kind: http-request
+name: "2.5 Simulator Checkout: UPI SUCCESS (Expect PaymentSuccess in Kafka)"
+url: "{{baseUrl}}/api/v1/payments/simulator/process"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "orderId": "{{orderId}}",
+      "token": "{{checkoutToken}}",
+      "paymentMethod": "UPI",
+      "upiId": "ravi@okhdfcbank"
+    }
+auth:
+  type: noauth
+order: 5000

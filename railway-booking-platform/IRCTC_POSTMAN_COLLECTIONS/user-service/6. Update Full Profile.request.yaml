@@ -1,0 +1,27 @@
+$kind: http-request
+url: http://localhost:8086/api/v1/users/38595ffd-c0e5-4dff-883e-6285b25aad57
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"fullName\": \"Aditya Trying Something\",\r
+
+    \  \"email\": \"profileUpdate1@gmsil.com\",\r
+
+    \  \"mobile\": \"0000000013\",\r
+
+    \  \"dateOfBirth\": \"1994-12-06\",\r
+
+    \  \"nationality\": \"INDIAN\",\r
+
+    \  \"defaultBirthPreference\": \"LOWER\",\r
+
+    \  \"defaultTravelClass\": \"AC_2A\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0zaf}}"
+order: 6000

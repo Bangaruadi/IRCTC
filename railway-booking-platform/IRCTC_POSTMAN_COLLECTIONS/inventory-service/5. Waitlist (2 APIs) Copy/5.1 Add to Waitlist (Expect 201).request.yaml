@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/inventory/waitlist"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "pnr": "PNR20260001",
+      "bookingId": "BKG-WL-001",
+      "userId": "{{userId}}",
+      "trainNo": "12952",
+      "journeyDate": "{{tomorrow}}",
+      "fromStation": "NDLS",
+      "toStation": "MMCT",
+      "travelClass": "AC_3A",
+      "quota": "GN"
+    }
+order: 1000

@@ -1,0 +1,5 @@
+$kind: http-request
+name: 1.1 Direct Call to :8084 (Expect 403)
+url: http://localhost:8084/api/v1/bookings/user/{{userId}}
+method: GET
+order: 1000

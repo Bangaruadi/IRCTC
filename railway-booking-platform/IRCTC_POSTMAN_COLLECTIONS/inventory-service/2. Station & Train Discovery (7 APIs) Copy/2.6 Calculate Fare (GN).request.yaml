@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/trains/12952/fare?from=NDLS&to=MMCT&class=AC_3A&quota=GN"
+method: GET
+queryParams:
+  from: NDLS
+  to: MMCT
+  class: AC_3A
+  quota: GN
+order: 6000

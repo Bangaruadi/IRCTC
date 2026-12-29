@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/payments/booking/{{bookingId}}/status"
+method: GET
+order: 8000

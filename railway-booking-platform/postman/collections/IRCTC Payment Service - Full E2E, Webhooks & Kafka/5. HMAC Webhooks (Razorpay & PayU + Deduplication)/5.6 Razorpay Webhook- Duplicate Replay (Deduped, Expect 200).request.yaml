@@ -1,0 +1,13 @@
+$kind: http-request
+name: "5.6 Razorpay Webhook: Duplicate Replay (Deduped, Expect 200)"
+url: "{{baseUrl}}/api/v1/payments/webhook/razorpay"
+method: POST
+headers:
+  Content-Type: application/json
+  X-Razorpay-Signature: "{{webhookSignature}}"
+body:
+  type: text
+  content: "{{webhookRawBody}}"
+auth:
+  type: noauth
+order: 6000

@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:8086/auth/me
+method: GET
+headers:
+  - key: Authorization
+    value: ""
+    disabled: true
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0s1b}}"
+order: 4000

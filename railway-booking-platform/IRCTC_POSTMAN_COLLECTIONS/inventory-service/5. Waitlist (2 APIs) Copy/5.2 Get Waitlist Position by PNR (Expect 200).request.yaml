@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/inventory/waitlist/PNR20260001"
+method: GET
+order: 2000
