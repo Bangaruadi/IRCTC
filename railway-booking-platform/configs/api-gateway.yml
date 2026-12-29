@@ -2,6 +2,8 @@ server:
   port: 8086
 
 spring:
+  reactor:
+    context-propagation: auto
   cloud:
     gateway:
       discovery:

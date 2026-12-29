@@ -67,7 +67,8 @@ public class QuotaInventory {
     @Builder.Default
     private long segmentMask = 0L;
 
-    @Column(name = "updated_at", nullable = false)
+    @Column(name = "updated_at", nullable = false,
+            columnDefinition = "DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6)")
     private Instant updatedAt;
 
     @Version

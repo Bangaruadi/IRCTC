@@ -327,7 +327,7 @@ services:
     container_name: rail-payment-service
     restart: unless-stopped
     ports:
-      - "8095:8085"
+      - "8095:8058"
     env_file:
       - .env
     environment:

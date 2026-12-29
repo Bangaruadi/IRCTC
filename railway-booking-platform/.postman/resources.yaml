@@ -1,0 +1,16 @@
+# Use this workspace to collaborate
+workspace:
+  id: 78c005d5-8b60-4269-865e-ebe7c4217c13
+
+localResources:
+  collections:
+    - ../booking-service/IRCTC Booking Service - Full E2E & Kafka
+    - ../inventory-service/IRCTC Inventory Service - E2E
+    - ../IRCTC
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../IRCTC: 6321895-92b81cd1-ec78-498e-aa6f-586f95fabfd0
+    ../postman/collections/IRCTC Payment Service - Full E2E, Webhooks & Kafka: 70a4bf56-628d-4848-9a88-03ba32194cda

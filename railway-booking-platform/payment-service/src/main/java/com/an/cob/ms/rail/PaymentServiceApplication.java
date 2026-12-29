@@ -1,5 +1,6 @@
 package com.an.cob.ms.rail;
 
+import com.an.cob.ms.rail.config.PaymentProperties;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;

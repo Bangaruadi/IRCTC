@@ -1,5 +1,5 @@
 server:
-  port: 8085
+  port: 8058
 
 spring:
   datasource:
@@ -53,10 +53,10 @@ spring:
 app:
   payment:
     public-gateway-base-url: ${PAYMENT_PUBLIC_BASE_URL:http://localhost:8086}
-    checkout-token-secret: ${PAYMENT_CHECKOUT_TOKEN_SECRET:}
-    razorpay-webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
-    payu-webhook-secret: ${PAYU_WEBHOOK_SECRET:}
-    ccavenue-webhook-secret: ${CCAVENUE_WEBHOOK_SECRET:}
+    checkout-token-secret: ${PAYMENT_CHECKOUT_TOKEN_SECRET:rail-checkout-token-hmac-secret-key-2026-change-in-prod}
+    razorpay-webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:rzp_test_webhook_secret_2026}
+    payu-webhook-secret: ${PAYU_WEBHOOK_SECRET:payu_test_webhook_secret_2026}
+    ccavenue-webhook-secret: ${CCAVENUE_WEBHOOK_SECRET:ccav_test_webhook_secret_2026}
     idempotency-ttl-seconds: 86400
     session-ttl-seconds: 300
     rate-limit-per-minute: 10
